@@ -2,7 +2,7 @@
 (()=>{'use strict';const $=id=>document.getElementById(id);let rows=[],edit=null,busy=false,attempt=null;
 const api=()=>parent!==window&&parent.UnifiedApi?parent.UnifiedApi:window.UnifiedApi;
 const today=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-');};
-const pointKeys=['point1','point2','point3','point4','point5'];
+const pointKeys=[]; document.querySelector('.municipal-points')?.remove();
 function setPoints(r){pointKeys.forEach(k=>document.querySelectorAll('input[name="'+k+'"]').forEach(el=>el.checked=el.value===(r[k]||'')));}
 const msg=t=>$('message').textContent=t;
 function thaiDisplay(){const d=$('date').value;$('dateThai').textContent=d?new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Bangkok'}).format(new Date(d+'T12:00:00+07:00')):'';for(const k of ['time','exitTime'])$(k+'Thai').textContent=$(k).value?$(k).value+' น.':'';}
